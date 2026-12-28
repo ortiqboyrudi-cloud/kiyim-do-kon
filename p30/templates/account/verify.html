@@ -1,0 +1,21 @@
+{% extends "account/base.html" %}
+{% block title %}Emailni tasdiqlash{% endblock %}
+{% block content %}
+<section class="card" style="max-width:460px;margin:6vh auto">
+  <h1>Emailni tasdiqlash</h1>
+  <p class="muted">6 xonali kod <strong>{{ email }}</strong> manziliga yuborildi. Kod 10 daqiqa amal qiladi.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="field">
+      <label for="{{ form.code.id_for_label }}">{{ form.code.label }}</label>
+      {{ form.code }}
+      {{ form.code.errors }}
+    </div>
+    <div class="submit-row"><button type="submit">Tasdiqlash</button></div>
+  </form>
+  <form method="post" action="{% url 'account_resend_code' %}" style="margin-top:14px">
+    {% csrf_token %}
+    <button type="submit" style="background:#fff;color:#1A1716;border:1px solid #ccd2dc">Kodni qayta yuborish</button>
+  </form>
+</section>
+{% endblock %}

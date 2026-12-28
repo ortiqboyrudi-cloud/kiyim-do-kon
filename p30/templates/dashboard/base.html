@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>P-30 Admin</title>
+  <style>
+    :root{--bg:#f2f4f7;--ink:#1a1716;--line:#dfe3ea}
+    *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+    .shell{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+    aside{background:#171816;color:white;padding:24px 18px}
+    .brand{font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.08em;margin-bottom:38px}
+    nav a{display:block;color:#ddd;padding:12px 10px;text-decoration:none;border-radius:6px;margin:4px 0}
+    nav a.on,nav a:hover{background:#343631;color:white}
+    main{padding:28px 36px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    h1{margin:0;font-size:32px}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:20px}
+    .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.stat b{display:block;font-size:34px;margin-top:8px}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:13px;border-bottom:1px solid var(--line)}
+    th{font-size:12px;text-transform:uppercase;color:#777}
+    form.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid label{font-size:13px;font-weight:600}
+    input,select,textarea{width:100%;padding:11px;margin-top:7px;border:1px solid #ccd2dc;border-radius:5px;font:inherit}
+    button,.btn{border:0;border-radius:30px;background:var(--ink);color:white;padding:11px 18px;font-weight:600;text-decoration:none}
+    .msg{background:#dde8dc;padding:12px;border-radius:6px;margin:12px 0}.full{grid-column:1/-1}
+    @media(max-width:800px){.shell{grid-template-columns:1fr}.stats{grid-template-columns:1fr}aside{min-height:auto}form.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside><div class="brand">P-30</div><nav>
+    <a href="{% url 'dashboard' %}">Boshqaruv</a>
+    <a href="{% url 'dashboard_products' %}">Mahsulotlar</a>
+    <a href="{% url 'dashboard_orders' %}">Buyurtmalar</a>
+    <a href="{% url 'admin:index' %}">Django admin</a>
+  </nav></aside>
+  <main>{% block content %}{% endblock %}</main>
+</div>
+</body>
+</html>

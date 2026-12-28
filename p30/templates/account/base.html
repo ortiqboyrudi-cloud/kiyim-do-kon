@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Profil{% endblock %} — P-30</title>
+  <style>
+    :root{--bg:#F2F4F7;--ink:#1A1716;--muted:#77736e;--line:#dfe3ea;--card:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+    a{color:inherit}
+    header{height:74px;padding:0 6vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--bg)}
+    .brand{font:500 27px "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;text-decoration:none}
+    .nav{display:flex;align-items:center;gap:22px}
+    .nav a,.nav button{font:inherit;text-decoration:none;border:0;background:none;cursor:pointer}
+    .nav form{margin:0}
+    .nav .logout-button{min-height:36px;padding:7px 14px;border:1px solid var(--ink);border-radius:30px;background:var(--card)!important;color:var(--ink)!important;font-size:14px;font-weight:600}
+    .account-wrap{width:min(980px,calc(100% - 32px));margin:42px auto 80px}
+    h1{font-size:34px;letter-spacing:-.03em;margin:0 0 22px}
+    h2{font-size:20px;margin:0 0 16px}
+    .grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;align-items:start}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px}
+    .field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+    input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:5px;font:inherit;background:var(--card);color:var(--ink)}
+    textarea{resize:vertical}
+    button,.button{display:inline-flex;justify-content:center;align-items:center;min-height:42px;padding:0 18px;border:0;border-radius:30px;background:var(--ink);color:white;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}.messages{list-style:none;padding:0}
+    .messages li,.errorlist{color:#9d2f2f;font-size:13px}
+    .order{padding:18px 0;border-top:1px solid var(--line)}
+    .order-head{display:flex;justify-content:space-between;gap:16px;align-items:center}
+    .status{font-size:12px;padding:6px 10px;border-radius:20px;background:#e8ebef}
+    .order ul{padding-left:20px;line-height:1.8}
+    .submit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    @media(max-width:720px){header{padding:0 18px}.nav{gap:12px}.nav .hide-mobile{display:none}.account-wrap{margin:26px auto 50px}.grid{grid-template-columns:1fr}h1{font-size:28px}}
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="{% url 'store' %}#hanger">P-30</a>
+  <nav class="nav">
+    <a href="{% url 'store' %}#hanger">Do‘kon</a>
+    {% if request.user.is_authenticated %}
+      <a class="hide-mobile" href="{% url 'profile' %}">Profil</a>
+      <form method="post" action="{% url 'account_logout' %}">{% csrf_token %}<button class="logout-button" type="submit">Chiqish</button></form>
+    {% else %}
+      <a href="{% url 'account_login' %}">Kirish</a>
+      <a href="{% url 'account_register' %}">Ro‘yxatdan o‘tish</a>
+    {% endif %}
+  </nav>
+</header>
+{% for message in messages %}<div class="account-wrap"><div class="card">{{ message }}</div></div>{% endfor %}
+<main class="account-wrap">{% block content %}{% endblock %}</main>
+</body>
+</html>

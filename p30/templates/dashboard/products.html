@@ -1,0 +1,23 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<div class="top"><h1>Mahsulotlar</h1></div>
+{% for message in messages %}<div class="msg">{{ message }}</div>{% endfor %}
+<div class="card">
+<form class="grid" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<label>Mahsulot nomi<input name="name" required></label>
+<label>Slug<input name="slug" required></label>
+<label>Bo‘lim<input name="category" value="Kurtkalar"></label>
+<label>Narx (USD)<input name="price" type="number" min="0" step="0.01" required></label>
+<label>Razmerlar<input name="sizes" value="S,M,L,XL"></label>
+<label><input name="is_active" type="checkbox" checked style="width:auto"> Faol</label>
+<label>Oldi rasm<input name="front_image" type="file" accept="image/*" required></label>
+<label>Orqa rasm<input name="back_image" type="file" accept="image/*"></label>
+<label class="full">Tavsif<textarea name="description" rows="4"></textarea></label>
+<button class="full" type="submit">Mahsulot qo‘shish</button>
+</form>
+</div>
+<div class="card" style="margin-top:16px"><table><thead><tr><th>Mahsulot</th><th>Bo‘lim</th><th>Narx</th><th>Holat</th></tr></thead><tbody>
+{% for product in products %}<tr><td>{{ product.name }}</td><td>{{ product.category.name }}</td><td>{{ product.price }}</td><td>{% if product.is_active %}Faol{% else %}Nofaol{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

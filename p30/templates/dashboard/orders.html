@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block content %}
+<div class="top"><h1>Buyurtmalar</h1></div>
+{% for message in messages %}<div class="msg">{{ message }}</div>{% endfor %}
+<div class="card"><table><thead><tr><th>#</th><th>Mijoz</th><th>Telefon</th><th>Jami</th><th>Holat</th></tr></thead><tbody>
+{% for order in orders %}<tr><td>{{ order.id }}</td><td>{{ order.customer_name }}</td><td>{{ order.phone }}</td><td>{{ order.total }}</td><td>
+<form method="post">{% csrf_token %}<input type="hidden" name="order_id" value="{{ order.id }}">
+<select name="status">{% for value,label in order.STATUS_CHOICES %}<option value="{{ value }}" {% if order.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+<button type="submit" style="margin-left:6px;padding:8px 12px">Saqlash</button></form></td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

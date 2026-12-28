@@ -1,0 +1,43 @@
+{% extends "account/base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}
+<h1>Mening profilim</h1>
+<div class="grid">
+  <section class="card">
+    <h2>Ma’lumotlarim</h2>
+    <form method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<div class="muted">{{ field.help_text }}</div>{% endif %}
+          {{ field.errors }}
+        </div>
+      {% endfor %}
+      <button type="submit">Saqlash</button>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Buyurtmalarim</h2>
+    {% for order in orders %}
+      <article class="order">
+        <div class="order-head">
+          <strong>Buyurtma #{{ order.id }}</strong>
+          <span class="status">{{ order.get_status_display }}</span>
+        </div>
+        <p class="muted">{{ order.created_at|date:"d.m.Y H:i" }} · Jami ${{ order.total }}</p>
+        <ul>
+          {% for item in order.items.all %}
+            <li>{{ item.product.name }} — {{ item.size }}, {{ item.quantity }} dona · ${{ item.price }}</li>
+          {% endfor %}
+        </ul>
+        <p class="muted">Yetkazish manzili: {{ order.address }}</p>
+      </article>
+    {% empty %}
+      <p class="muted">Hali profil orqali berilgan buyurtmalar yo‘q.</p>
+      <a class="button" href="{% url 'store' %}#hanger">Do‘konga qaytish</a>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}
